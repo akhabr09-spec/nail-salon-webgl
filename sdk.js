@@ -14,18 +14,7 @@
    * (بدلاً من السقوط في MOCK التي ترجع FAILED لكل الإعلانات على localhost!)
    * عبر إضافة #yandex في الـ hash قبل تهيئة الجسر، بالإضافة إلى اعتراض bridge.advertisement.
    * ===================================================================== */
-  (function installInstantGamesBridgeFix() {
-    try {
-      if (typeof window !== "undefined" && window.location && (!window.location.hash || window.location.hash.indexOf("yandex") === -1)) {
-        if (window.history && typeof window.history.replaceState === "function") {
-          var sep = window.location.hash ? (window.location.hash + "&yandex=1") : "#yandex=1";
-          window.history.replaceState(null, "", window.location.pathname + window.location.search + sep);
-        } else {
-          window.location.hash = "yandex=1";
-        }
-      }
-    } catch (e) {}
-  })();
+  /* clean URL */
 
 
   'use strict';
